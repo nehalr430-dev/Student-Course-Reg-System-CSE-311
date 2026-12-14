@@ -9,6 +9,7 @@ require_role('student');
     <title>Student Dashboard</title>
 </head>
 <body>
+    <?php include __DIR__ . '/_nav.php'; ?>
     <h1>Student Dashboard</h1>
     <p>Welcome, <?= htmlspecialchars($_SESSION['name']) ?></p>
     <p><a href="../auth/logout.php">Log out</a></p>
