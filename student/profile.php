@@ -38,6 +38,7 @@ $stmt = $pdo->prepare(
      JOIN semesters sem      ON sem.semester_id = o.semester_id
      JOIN faculty f          ON f.faculty_id    = o.faculty_id
      WHERE r.student_id = ?
+     AND r.status <> 'dropped'
      ORDER BY sem.registration_start DESC, c.course_code"
 );
 $stmt->execute([$studentId]);
