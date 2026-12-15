@@ -9,14 +9,20 @@ if (isset($_SESSION['user_id'])) {
     exit;
 }
 
-$error = '';
-$email = '';
+$error   = '';
+$email   = '';
+$loginAs = 'student';   // the radio button selected by default
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
+    $loginAs  = $_POST['login_as'] ?? '';
 
-    if ($email === '' || $password === '') {
+    if (!in_array($loginAs, ['student', 'admin'], true)) {
+        // Someone sent a value that is not one of our two options
+        $loginAs = 'student';
+        $error   = 'Please choose a valid login type.';
+    } elseif ($email === '' || $password === '') {
         $error = 'Please enter your email and password.';
     } else {
         // 1. Find the user by email
@@ -25,9 +31,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $user = $stmt->fetch();
 
         // 2. Check the password
-        if ($user && password_verify($password, $user['password_hash'])) {
+        if (!$user || !password_verify($password, $user['password_hash'])) {
+            $error = 'Invalid email or password.';
 
-            // 3. Get the person's name from the matching table
+        // 3. Check that the chosen login type matches the real role
+        } elseif ($user['role'] !== $loginAs) {
+            $error = 'This account is not a ' . $loginAs . ' account. Please choose the correct login type.';
+
+        } else {
+            // 4. Get the person's name from the matching table
             if ($user['role'] === 'student') {
                 $stmt = $pdo->prepare("SELECT student_id, student_name AS name FROM students WHERE user_id = ?");
             } else {
@@ -36,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([$user['user_id']]);
             $profile = $stmt->fetch();
 
-            // 4. Start a fresh, safe session
+            // 5. Start a fresh, safe session
             session_regenerate_id(true);
             $_SESSION['user_id'] = $user['user_id'];
             $_SESSION['role']    = $user['role'];
@@ -45,18 +57,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['student_id'] = $profile['student_id'];
             }
 
-            // 5. Redirect by role
+            // 6. Redirect by role
             $target = ($user['role'] === 'admin') ? '../admin/dashboard.php' : '../student/dashboard.php';
             header('Location: ' . $target);
             exit;
-
-        } else {
-            $error = 'Invalid email or password.';
         }
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,6 +80,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="post" action="">
+        <p>
+            <strong>Login as:</strong><br>
+            <label>
+                <input type="radio" name="login_as" value="student"
+                       <?= $loginAs === 'student' ? 'checked' : '' ?>> Student
+            </label>
+            <label>
+                <input type="radio" name="login_as" value="admin"
+                       <?= $loginAs === 'admin' ? 'checked' : '' ?>> Admin
+            </label>
+        </p>
         <p>
             <label>Email<br>
             <input type="email" name="email" value="<?= htmlspecialchars($email) ?>" required></label>
