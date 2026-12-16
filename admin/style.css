@@ -1,0 +1,73 @@
+
+/* Design with CSS */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fffcfc, #763eaf);
+    margin: 0;
+    padding: 40px 15px;
+    min-height: 100vh;
+}
+
+/*** Heading ***/
+h1 {
+    text-align: center;
+    color: #000000;
+}
+
+/*** Form design ***/
+form {
+    background-color:linear-gradient(135deg, #fffcfc, #763eaf);
+    width: 320px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/*** Input fields ***/
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/*** Radio buttons ***/
+input[type="radio"] {
+    margin: 10px 5px;
+}
+
+/***  Button ***/
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/***  success and Error  messages  ***/
+p {
+    text-align: center;
+}
+
+a {
+    color: #ff0000;
+text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
