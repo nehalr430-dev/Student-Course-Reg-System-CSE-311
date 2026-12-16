@@ -50,6 +50,7 @@ $courses = $stmt->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Profile</title>
+    <link rel="stylesheet" href="style1.css">
 </head>
 <body>
     <?php include __DIR__ . '/_nav.php'; ?>
@@ -67,7 +68,6 @@ $courses = $stmt->fetchAll();
         <tr><th>Student ID</th><td><?= htmlspecialchars($student['student_no']) ?></td></tr>
         <tr><th>Email</th><td><?= htmlspecialchars($student['email']) ?></td></tr>
         <tr><th>Credit limit per semester</th><td><?= (int) $student['max_credits'] ?></td></tr>
-        <tr><th>Tuition waiver</th><td><?= (int) $student['waiver_percent'] ?>%</td></tr>
     </table>
 
     <h2>My Courses</h2>

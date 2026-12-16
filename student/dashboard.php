@@ -7,6 +7,7 @@ require_role('student');
 <head>
     <meta charset="UTF-8">
     <title>Student Dashboard</title>
+   <link rel="stylesheet" href="style1.css">
 </head>
 <body>
     <?php include __DIR__ . '/_nav.php'; ?>
