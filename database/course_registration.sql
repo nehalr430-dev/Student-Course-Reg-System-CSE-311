@@ -6,7 +6,7 @@ USE `course_registration`;
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 06:26 PM
+-- Generation Time: Dec 16, 2026 at 06:44 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -56,7 +56,7 @@ CREATE TABLE `courses` (
   `course_code` varchar(20) NOT NULL,
   `course_title` varchar(200) NOT NULL,
   `credits` int(11) NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `courses`
@@ -67,7 +67,12 @@ INSERT INTO `courses` (`course_id`, `course_code`, `course_title`, `credits`) VA
 (2, 'CSE311', 'Database Systems', 3),
 (3, 'CSE327', 'Software Engineering', 3),
 (4, 'CSE373', 'Design and Analysis of Algorithms', 3),
-(5, 'MAT361', 'Probability and Statistics', 3);
+(5, 'MAT361', 'Probability and Statistics', 3),
+(6, 'CSE215', 'Programming Language II', 3),
+(7, 'CSE231', 'Digital Logic Design', 3),
+(8, 'CSE325', 'Operating Systems', 3),
+(9, 'CSE332', 'Computer Organization and Architecture', 3),
+(10, 'CSE445', 'Machine Learning', 3);
 
 -- --------------------------------------------------------
 
@@ -85,7 +90,7 @@ CREATE TABLE `course_offerings` (
   `start_time` time NOT NULL,
   `end_time` time NOT NULL,
   `capacity` int(11) NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `course_offerings`
@@ -96,7 +101,12 @@ INSERT INTO `course_offerings` (`offering_id`, `course_id`, `semester_id`, `facu
 (2, 3, 4, 2, '2', 'MW', '10:00:00', '11:25:00', 35),
 (3, 4, 4, 3, '1', 'ST', '11:30:00', '12:55:00', 40),
 (4, 5, 4, 4, '3', 'MW', '14:30:00', '15:55:00', 45),
-(5, 1, 5, 5, '1', 'ST', '10:00:00', '11:25:00', 40);
+(5, 1, 4, 5, '1', 'ST', '10:00:00', '11:25:00', 40),
+(6, 6, 4, 1, '1', 'MW', '08:30:00', '09:55:00', 40),
+(7, 7, 4, 2, '1', 'ST', '13:00:00', '14:25:00', 35),
+(8, 8, 4, 3, '2', 'MW', '13:00:00', '14:25:00', 40),
+(9, 9, 4, 4, '1', 'ST', '14:30:00', '15:55:00', 40),
+(10, 10, 4, 5, '1', 'MW', '16:00:00', '17:25:00', 30);
 
 -- --------------------------------------------------------
 
@@ -163,7 +173,7 @@ CREATE TABLE `semesters` (
   `academic_year` int(11) NOT NULL,
   `registration_start` date NOT NULL,
   `registration_end` date NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `semesters`
@@ -188,7 +198,7 @@ CREATE TABLE `students` (
   `student_no` varchar(20) NOT NULL,
   `student_name` varchar(150) NOT NULL,
   `max_credits` int(11) NOT NULL DEFAULT 15
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `students`
@@ -307,13 +317,13 @@ ALTER TABLE `admins`
 -- AUTO_INCREMENT for table `courses`
 --
 ALTER TABLE `courses`
-  MODIFY `course_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `course_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `course_offerings`
 --
 ALTER TABLE `course_offerings`
-  MODIFY `offering_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `offering_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `faculty`
@@ -331,13 +341,13 @@ ALTER TABLE `registrations`
 -- AUTO_INCREMENT for table `semesters`
 --
 ALTER TABLE `semesters`
-  MODIFY `semester_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `semester_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `students`
 --
 ALTER TABLE `students`
-  MODIFY `student_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `student_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `users`
