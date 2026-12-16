@@ -1,3 +1,6 @@
+CREATE DATABASE IF NOT EXISTS `course_registration` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `course_registration`;
+
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
@@ -216,15 +219,14 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `email`, `password_hash`, `role`) VALUES
-(1, 'tanvir.ahmed@northsouth.edu', '1d95a4c6d681ede5b18c89b21ceb46bfea7b8e4d8f824107615a2ee297493710', 'student'),
-(2, 'nusrat.jahan@northsouth.edu', '1d95a4c6d681ede5b18c89b21ceb46bfea7b8e4d8f824107615a2ee297493710', 'student'),
-(3, 'rafiul.islam@northsouth.edu', '1d95a4c6d681ede5b18c89b21ceb46bfea7b8e4d8f824107615a2ee297493710', 'student'),
-(4, 'farhana.akter@northsouth.edu', '1d95a4c6d681ede5b18c89b21ceb46bfea7b8e4d8f824107615a2ee297493710', 'student'),
-(5, 'mahir.hossain@northsouth.edu', '1d95a4c6d681ede5b18c89b21ceb46bfea7b8e4d8f824107615a2ee297493710', 'student'),
-(6, 'kamrul.hasan@northsouth.edu', '1d95a4c6d681ede5b18c89b21ceb46bfea7b8e4d8f824107615a2ee297493710', 'admin'),
-(7, 'shirin.sultana@northsouth.edu', '1d95a4c6d681ede5b18c89b21ceb46bfea7b8e4d8f824107615a2ee297493710', 'admin'),
-(8, 'imran.chowdhury@northsouth.edu', '1d95a4c6d681ede5b18c89b21ceb46bfea7b8e4d8f824107615a2ee297493710', 'admin');
-
+(1, 'tanvir.ahmed@northsouth.edu', '$2y$10$ztaYgSDgrNyx.TTWBVoBXuNJntlNy.JjweY0q.f033UbhkSQFy.9W', 'student'),
+(2, 'nusrat.jahan@northsouth.edu', '$2y$10$ztaYgSDgrNyx.TTWBVoBXuNJntlNy.JjweY0q.f033UbhkSQFy.9W', 'student'),
+(3, 'rafiul.islam@northsouth.edu', '$2y$10$ztaYgSDgrNyx.TTWBVoBXuNJntlNy.JjweY0q.f033UbhkSQFy.9W', 'student'),
+(4, 'farhana.akter@northsouth.edu', '$2y$10$ztaYgSDgrNyx.TTWBVoBXuNJntlNy.JjweY0q.f033UbhkSQFy.9W', 'student'),
+(5, 'mahir.hossain@northsouth.edu', '$2y$10$ztaYgSDgrNyx.TTWBVoBXuNJntlNy.JjweY0q.f033UbhkSQFy.9W', 'student'),
+(6, 'kamrul.hasan@northsouth.edu', '$2y$10$ztaYgSDgrNyx.TTWBVoBXuNJntlNy.JjweY0q.f033UbhkSQFy.9W', 'admin'),
+(7, 'shirin.sultana@northsouth.edu', '$2y$10$ztaYgSDgrNyx.TTWBVoBXuNJntlNy.JjweY0q.f033UbhkSQFy.9W', 'admin'),
+(8, 'imran.chowdhury@northsouth.edu', '$2y$10$ztaYgSDgrNyx.TTWBVoBXuNJntlNy.JjweY0q.f033UbhkSQFy.9W', 'admin');
 --
 -- Indexes for dumped tables
 --
