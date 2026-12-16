@@ -12,6 +12,6 @@ require_role('student');
     <?php include __DIR__ . '/_nav.php'; ?>
     <h1>Student Dashboard</h1>
     <p>Welcome, <?= htmlspecialchars($_SESSION['name']) ?></p>
-    <p><a href="../auth/logout.php">Log out</a></p>
+    <p><a href="../config/logout.php">Log out</a></p>
 </body>
 </html>

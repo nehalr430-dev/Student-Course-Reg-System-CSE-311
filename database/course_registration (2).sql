@@ -227,6 +227,7 @@ INSERT INTO `users` (`user_id`, `email`, `password_hash`, `role`) VALUES
 (6, 'kamrul.hasan@northsouth.edu', '$2y$10$ztaYgSDgrNyx.TTWBVoBXuNJntlNy.JjweY0q.f033UbhkSQFy.9W', 'admin'),
 (7, 'shirin.sultana@northsouth.edu', '$2y$10$ztaYgSDgrNyx.TTWBVoBXuNJntlNy.JjweY0q.f033UbhkSQFy.9W', 'admin'),
 (8, 'imran.chowdhury@northsouth.edu', '$2y$10$ztaYgSDgrNyx.TTWBVoBXuNJntlNy.JjweY0q.f033UbhkSQFy.9W', 'admin');
+
 --
 -- Indexes for dumped tables
 --

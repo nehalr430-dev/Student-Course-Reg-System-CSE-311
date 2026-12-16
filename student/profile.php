@@ -16,7 +16,7 @@ unset($_SESSION['flash']);
 
 // 1. Profile details
 $stmt = $pdo->prepare(
-    "SELECT s.student_no, s.student_name, s.max_credits, u.email
+    "SELECT s.student_no, s.student_name, s.max_credits,s.waiver_percent, u.email
      FROM students s
      JOIN users u ON u.user_id = s.user_id
      WHERE s.student_id = ?"
